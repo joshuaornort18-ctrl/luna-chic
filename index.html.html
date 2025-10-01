@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luna Chic - Boutique Elegante y Moderna</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fff;
+            color: #222;
+        }
+
+        header {
+            background-color: #000;
+            color: #d4af37;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #f7c6c7;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f7c6c7 0%, #fff 100%);
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #000;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Filtros */
+        .filters {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .filters button {
+            background-color: #d4af37;
+            border: none;
+            color: #000;
+            padding: 10px 20px;
+            margin: 0 8px 15px 8px;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .filters button.active,
+        .filters button:hover {
+            background-color: #b38f1f;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Galería de productos */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            position: relative; /* para productos con position absolute */
+        }
+
+        .product {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background-color: #fff;
+            transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: scale(0.95);
+            animation: fadeInScale 0.6s ease forwards;
+            position: relative;
+        }
+
+        .product.hidden {
+            opacity: 0 !important;
+            transform: scale(0.95) !important;
+            pointer-events: none;
+            position: absolute !important;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .product:hover {
+            transform: scale(1.07);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .product img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .product-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-info h4 {
+            margin: 10px 0 5px;
+            font-family: 'Playfair Display', serif;
+            color: #000;
+        }
+
+        .product-info p {
+            color: #777;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Formulario de contacto */
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        input, textarea {
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        button.submit-btn {
+            background-color: #d4af37;
+            color: #000;
+            border: none;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button.submit-btn:hover {
+            background-color: #b38f1f;
+        }
+
+        footer {
+            background-color: #000;
+            color: #d4af37;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Luna Chic</h1>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#coleccion">Colección</a>
+        <a href="#sobre-nosotros">Sobre Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <h2>Elegancia y Estilo Contemporáneo</h2>
+    <p>Descubre la moda que realza tu personalidad. Luna Chic, tu boutique para mujeres modernas y sofisticadas.</p>
+</section>
+
+<section id="coleccion">
+    <h3>Colección Destacada</h3>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="vestidos">Vestidos</button>
+        <button class="filter-btn" data-filter="blusas">Blusas</button>
+        <button class="filter-btn" data-filter="faldas">Faldas</button>
+    </div>
+
+    <div class="gallery">
+        <div class="product" data-category="vestidos">
+            <img src="https://via.placeholder.com/300x400?text=Vestido+1" alt="Vestido 1" />
+            <div class="product-info">
+                <h4>Vestido Elegante</h4>
+                <p>Perfecto para ocasiones especiales.</p>
+            </div>
+        </div>
+        <div class="product" data-category="blusas">
+            <img src="https://via.placeholder.com/300x400?text=Blusa+1" alt="Blusa 1" />
+            <div class="product-info">
+                <h4>Blusa Moderna</h4>
+                <p>Comodidad y estilo en un solo diseño.</p>
+            </div>
+        </div>
+        <div class="product" data-category="faldas">
+            <img src="https://via.placeholder.com/300x400?text=Falda+1" alt="Falda 1" />
+            <div class="product-info">
+                <h4>Falda Chic</h4>
+                <p>Para un look fresco y femenino.</p>
+            </div>
+        </div>
+        <div class="product" data-category="vestidos">
+            <img src="https://via.placeholder.com/300x400?text=Vestido+2" alt="Vestido 2" />
+            <div class="product-info">
+                <h4>Vestido Casual</h4>
+                <p>Ideal para el día a día.</p>
+            </div>
+        </div>
+        <div class="product" data-category="blusas">
+            <img src="https://via.placeholder.com/300x400?text=Blusa+2" alt="Blusa 2" />
+            <div class="product-info">
+                <h4>Blusa Floral</h4>
+                <p>Detalles delicados y femeninos.</p>
+            </div>
+        </div>
+        <div class="product" data-category="faldas">
+            <img src="https://via.placeholder.com/300x400?text=Falda+2" alt="Falda 2" />
+            <div class="product-info">
+                <h4>Falda Plisada</h4>
+                <p>Estilo y movimiento en cada paso.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="sobre-nosotros">
+    <h3>Sobre Nosotros</h3>
+    <p style="max-width: 700px; margin: 0 auto; text-align: center; color: #444;">
+        En Luna Chic creemos que la moda es una forma de expresión personal. Nuestra boutique ofrece prendas cuidadosamente seleccionadas para mujeres jóvenes y adultas que buscan elegancia y modernidad en cada detalle. Nos apasiona ayudarte a encontrar ese look perfecto que te haga sentir única y segura.
+    </p>
+</section>
+
+<section id="contacto">
+    <h3>Contacto</h3>
+    <form>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+
+        <label for="email">Correo Electrónico</label>
+        <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+        <button type="submit" class="submit-btn">Enviar</button>
+    </form>
+</section>
+
+<footer>
+    &copy; 2024 Luna Chic. Todos los derechos reservados.
+</footer>
+
+<script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const products = document.querySelectorAll('.product');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const filter = button.getAttribute('data-filter');
+
+            products.forEach(product => {
+                if (filter === 'all' || product.getAttribute('data-category') === filter) {
+                    product.classList.remove('hidden');
+                    // Reiniciar animación
+                    product.style.animation = 'none';
+                    product.offsetHeight; // Trigger reflow
+                    product.style.animation = 'fadeInScale 0.6s ease forwards';
+                    product.style.position = 'relative';
+                } else {
+                    product.classList.add('hidden');
+                    product.style.position = 'absolute';
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
